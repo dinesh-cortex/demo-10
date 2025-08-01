@@ -1,0 +1,183 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /**
+   * Professional Institutional Theme
+   * Clean, professional colors for educational institutions
+   */
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 210 22% 22%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 210 22% 22%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 210 22% 22%;
+
+    --primary: 210 100% 45%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 210 22% 22%;
+
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
+
+    --accent: 210 100% 45%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 210 100% 45%;
+
+    --radius: 0.5rem;
+
+    /* Professional institutional colors */
+    --brand-primary: 210 100% 45%;    /* Professional Blue */
+    --brand-secondary: 142 69% 58%;   /* Success Green */
+    --brand-coral: 0 84% 60%;         /* Error Red */
+    --brand-orange: 36 100% 50%;      /* Warning Orange */
+    --brand-neutral: 210 22% 22%;     /* Dark Gray */
+    --brand-light: 210 40% 98%;       /* Light Gray */
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 217 33% 17%;
+    --sidebar-primary: 48 100% 50%;
+    --sidebar-primary-foreground: 217 33% 17%;
+    --sidebar-accent: 210 40% 96%;
+    --sidebar-accent-foreground: 217 33% 17%;
+    --sidebar-border: 214 32% 91%;
+    --sidebar-ring: 48 100% 50%;
+  }
+
+  .dark {
+    --background: 215 28% 17%;
+    --foreground: 210 40% 98%;
+
+    --card: 215 28% 17%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 215 28% 17%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 216 87% 52%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 215 25% 27%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 215 25% 27%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 216 87% 52%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 215 25% 27%;
+    --input: 215 25% 27%;
+    --ring: 216 87% 52%;
+
+    /* Dark mode brand colors */
+    --brand-primary: 216 87% 52%;
+    --brand-secondary: 260 84% 57%;
+    --brand-accent: 285 85% 67%;
+    --brand-neutral: 210 40% 98%;
+    --brand-light: 215 25% 27%;
+
+    --sidebar-background: 215 28% 17%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 216 87% 52%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 215 25% 27%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 215 25% 27%;
+    --sidebar-ring: 216 87% 52%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    font-size: 16px;
+    line-height: 1.6;
+    font-weight: 500;
+  }
+
+  /* Professional institutional colors */
+  .text-brand-primary { color: hsl(var(--brand-primary)); }
+  .text-brand-secondary { color: hsl(var(--brand-secondary)); }
+  .text-brand-coral { color: hsl(var(--brand-coral)); }
+  .text-brand-orange { color: hsl(var(--brand-orange)); }
+  .text-brand-neutral { color: hsl(var(--brand-neutral)); }
+
+  .bg-brand-primary { background-color: hsl(var(--brand-primary)); }
+  .bg-brand-secondary { background-color: hsl(var(--brand-secondary)); }
+  .bg-brand-coral { background-color: hsl(var(--brand-coral)); }
+  .bg-brand-orange { background-color: hsl(var(--brand-orange)); }
+  .bg-brand-light { background-color: hsl(var(--brand-light)); }
+
+  /* Professional shadows */
+  .shadow-brand {
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  }
+
+  /* Professional card style */
+  .card-institutional {
+    @apply rounded-lg shadow-brand border border-gray-200 bg-white;
+  }
+
+  /* Professional button style */
+  .btn-institutional {
+    @apply bg-brand-primary text-white font-medium px-6 py-3 rounded-md shadow-sm hover:bg-brand-primary/90 transition-colors;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-gray-100;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-gray-300 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-gray-400;
+  }
+
+  /* Loading animation */
+  @keyframes shimmer {
+    0% {
+      background-position: -200px 0;
+    }
+    100% {
+      background-position: calc(200px + 100%) 0;
+    }
+  }
+
+  .shimmer {
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+    background-size: 200px 100%;
+    animation: shimmer 1.5s infinite;
+  }
+}
